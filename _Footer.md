@@ -6,7 +6,7 @@ Other technical information and code examples are shared in these expanding [Git
 
 Project information may also be found on [Hackster.io](https://www.hackster.io/ditronix)
 
-We value our customers and users of your products, should you have any other questions, or feedback to share to others, please feel free to:
+We value our customers and users of our designs, should you have any other questions, or feedback to share to others, please feel free to:
 
 * https://github.com/DitroniX/LMIC-Linear-Motor-IoT-Controller/discussions 
 * [DitroniX.net Website - Contact Us](https://ditronix.net/contact/)
