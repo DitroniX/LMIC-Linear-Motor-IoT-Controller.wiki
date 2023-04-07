@@ -12,12 +12,17 @@ _LMIC Bench Test Setup with Mini Linear Motor_
 *  The first thing to do is **Flash a standard Tasmota firmware to the LMIC ESP8266**
 	* A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
     *   [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
+
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Web-Install-Firmware.png)
+
 * You then have two options
 	*  A: **Quick Setup. Restore Backup and Update Settings**
 	    * [link to backup]
         * Tweak settings such as WiFi etc
     *  B: **Manual Setup**
 	    * This in done in the [Tasmota Web Console (WebUI)](https://tasmota.github.io/docs/WebUI/)
+
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Configuration-Menu.png)
 
 ## Quick Setup
 
@@ -38,6 +43,8 @@ Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with 
 
 Configuration information, and settings, are entered into the Tasmota WebUI Console.  Copy and paste the below highlighted text, as separate individual entries, or as one configuration using the backlog option.
 
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Console.png)
+
 **Disable power state saves**
 
 	Backlog SetOption0 0; SetOption36 1
@@ -46,7 +53,9 @@ Configuration information, and settings, are entered into the Tasmota WebUI Cons
 
 	backlog template {"NAME":"LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,1,258,160,4768],"FLAG":0,"BASE":18} ; module 0
 
-> Pic of WebUI
+The above will setup the below GPIO Configuration
+
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Template-Parameters.png)
 
 **Rename Web Buttons**
 
@@ -68,6 +77,9 @@ Configuration information, and settings, are entered into the Tasmota WebUI Cons
 	*or*
 
 	backlog pulsetime1 160 ; pulsetime2 160
+
+
+
 	
 Setup Timers.  This is to automatically raise and lower the panels are certain times, days etc.  *Configure as required.*
 
@@ -80,7 +92,9 @@ Setup Timers.  This is to automatically raise and lower the panels are certain t
 	
 	backlog Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
 
+The above will setup the below Buttons
 
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Main.png)
 
 **Down, or Lower.  This example will retract the linear motor(s), so lowering the panels, daily at 1800**
 
