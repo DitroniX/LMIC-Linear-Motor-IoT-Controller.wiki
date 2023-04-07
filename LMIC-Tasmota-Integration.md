@@ -1,5 +1,9 @@
 Integrating **LMIC** into [Tasmota](https://tasmota.github.io/docs/), without any overally complicated setup, can be achieved with the below steps.
 
+This is a basic working configuration.  I have not integrated a light meter, or monitored the error flag (which is my next 5 min task!)...  
+
+As I use two linear motors on my panels (one at each end), I also plan to include a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level', so if a motor ceases, for example, the panels will effectively tilt/twist slightly and the motors will immediately STOP! - well that's the theory - just need to do the code and I only have 36 hour days..
+
 *Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
 
 ## Introduction
