@@ -118,6 +118,10 @@ The above will setup the below Buttons
 
 *Note: The days shown above 'SMTWTFS' could equally be a 1, such as '1111111'.   Any day with a 0 or -, will be ignored.*
 
+The above will setup the below Timers
+
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Timer-Parameters.png)
+
 **Set Static IP, rather than DHCP.  This example will set static IP of 192.168.1.60, Gateway 192.168.1.1, DNS 192.168.1.1**
 
 	backlog IPAddress1 192.168.1.60 ; IPAddress2 192.168.1.1  ; IPAddress3 255.255.255.0  ; IPAddress4 192.168.1.1  ; restart 1
