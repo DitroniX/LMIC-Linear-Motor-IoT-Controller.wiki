@@ -4,8 +4,8 @@ This is a basic working configuration.  I have not fully integrated a Light Mete
 
 As I use two linear motors on some of my horizontal panels (one at each end), for safety, I also plan to include a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level'.  Then if a motor ceases/jams, for example, the panels will effectively start to tilt/twist slightly and the motors will immediately STOP! (saving my panels) - well that's the theory - just need to do the code and I only have 36 hour days..   If you are only using a single linear motor on each panel, then it is straight forward.
 
-LMIC Solar Panels Test Setup 
-[LMIC Solar Panels Test Setup ](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
+_LMIC Solar Panels Test Setup _
+![LMIC Solar Panels Test Setup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
 
 *Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
 
