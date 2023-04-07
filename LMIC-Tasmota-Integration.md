@@ -1,8 +1,11 @@
 Integrating **LMIC** into [Tasmota](https://tasmota.github.io/docs/), without any overally complicated setup, can be achieved with the below steps.
 
-This is a basic working configuration.  I have not integrated a light meter, or monitored the error flag (which is my next 5 min task!)...  
+This is a basic working configuration.  I have not fully integrated a Light Meter, User Button, or monitored the error flag (which is my next 5 minute task!)...  
 
-As I use two linear motors on my panels (one at each end), I also plan to include a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level', so if a motor ceases, for example, the panels will effectively tilt/twist slightly and the motors will immediately STOP! - well that's the theory - just need to do the code and I only have 36 hour days..
+As I use two linear motors on some of my horizontal panels (one at each end), for safety, I also plan to include a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level'.  Then if a motor ceases/jams, for example, the panels will effectively start to tilt/twist slightly and the motors will immediately STOP! (saving my panels) - well that's the theory - just need to do the code and I only have 36 hour days..   If you are only using a single linear motor on each panel, then it is straight forward.
+
+LMIC Solar Panels Test Setup 
+[LMIC Solar Panels Test Setup ](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
 
 *Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
 
@@ -95,7 +98,9 @@ The above will setup the below GPIO Configuration
 	backlog pulsetime1 160 ; pulsetime2 160
 
 
+The above will setup the below Buttons
 
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Main.png)
 	
 Setup Timers.  This is to automatically raise and lower the panels are certain times, days etc.  *Configure as required.*
 
@@ -108,9 +113,6 @@ Setup Timers.  This is to automatically raise and lower the panels are certain t
 	
 	backlog Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
 
-The above will setup the below Buttons
-
-![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Main.png)
 
 **Down, or Lower.  This example will retract the linear motor(s), so lowering the panels, daily at 1800**
 
