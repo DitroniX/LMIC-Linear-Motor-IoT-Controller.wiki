@@ -2,6 +2,8 @@ Integrating **LMIC** into [Tasmota](https://tasmota.github.io/docs/), without an
 
 *Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
 
+## Introduction
+
 Let's assume you are using LMIC to control your Solar Panels.  The below configuration will automatically:
 * Configure the GPIOs
 * Configure the WebUI Switches for Up and Down.  Controlling the Linear Motor Outputs.
@@ -11,10 +13,13 @@ Let's assume you are using LMIC to control your Solar Panels.  The below configu
 
 		Switch 1 = Down (Lower) | Switch 2 = Up (Raise) | Switch 3 = Inverted Enable (Disable is on - Leave as is).
 
+## Bench Test Setup
 
 
 _LMIC Bench Test Setup with Mini Linear Motor_
 ![LMIC Bench Test Setup with Mini Linear Motor](https://ditronix.net/wp-content/uploads/2023/04/LMIC-ESP8266-SDK-Board-Test-Setup-scaled.jpg)
+
+## Getting Started
 
 *  The first thing to do is **Flash a standard Tasmota firmware to the LMIC ESP8266**
 	* A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
