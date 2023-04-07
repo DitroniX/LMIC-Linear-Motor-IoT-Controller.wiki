@@ -1,0 +1,105 @@
+Integrating **LMIC** into [Tasmota](https://tasmota.github.io/docs/), without any overally complicated setup, can be achieved with the below steps.
+
+*Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
+
+*  The first thing to do is **Flash a standard Tasmota firmware to the LMIC ESP8266**
+	* A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
+    *   [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
+* You then have two options
+	*  A: **Quick Setup. Restore Backup and Update Settings**
+	    * [link to backup]
+        * Tweak settings such as WiFi etc
+    *  B: **Manual Setup**
+	    * This in done in the [Tasmota Web Console (WebUI)](https://tasmota.github.io/docs/WebUI/)
+
+## Quick Setup
+
+A Tasmota configuration has been created and saved, using the WebUI backup.  Using this backup, you can restore it into your newly flashed Tasmota build.   
+
+ - To restore the configuration, click:
+	 - Configuration 
+	 - Restore Configuration
+		 - Select the downloaded file.
+ - To setup your WiFi information, click:
+	 - Configuration
+	 - Configure WiFi
+		 - Enter your SSID and Password
+
+## Manual Configuration Setup
+
+Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with the Tasmota WebUI.
+
+Configuration information, and settings, are entered into the Tasmota WebUI Console.  Copy and paste the below highlighted text, as separate individual entries, or as one configuration using the backlog option.
+
+**Disable power state saves**
+
+	Backlog SetOption0 0; SetOption36 1
+
+**Configure LMIC GPIO Template and Reboot**
+
+	backlog template {"NAME":"LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,1,258,160,4768],"FLAG":0,"BASE":18} ; module 0
+
+> Pic of WebUI
+
+**Rename Web Buttons**
+
+	webbutton1 Down
+	webbutton2 Up
+	webbutton3 Disable
+	
+	*or*
+	
+	backlog webbutton1 Down ; webbutton2 Up ; webbutton3 Disable
+	
+**Set Web Button Timer.  This will automatically turn off the motor after 0.x seconds.**  
+
+*Note: Adjust as needed, based on the time it takes to raise the Solar Panels (as this generally will be longer than lowering).* 
+
+	pulsetime1 160
+	pulsetime2 160
+
+	*or*
+
+	backlog pulsetime1 160 ; pulsetime2 160
+	
+Setup Timers.  This is to automatically raise and lower the panels are certain times, days etc.  *Configure as required.*
+
+**Up, or Raise.  This example will extend the linear motor(s), so raising the panels, daily at 1300**
+
+	Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0}
+	Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
+
+	*or*
+	
+	backlog Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
+
+
+
+**Down, or Lower.  This example will retract the linear motor(s), so lowering the panels, daily at 1800**
+
+	Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} 
+	Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} 
+	
+	*or*
+
+	backlog Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} ; Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} 
+
+	
+**Nightly Reset.  This example will ensure Motor Outputs are Low (for Safety)  and Enable Controller.  Daily at 1900**
+
+	Timer14 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0}
+	Timer15 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0}
+	Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":3,"Action":0}
+	
+	*or*
+	
+	backlog Timer14 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer15 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":3,"Action":0}
+
+*Note: The days shown above 'SMTWTFS' could equally be a 1, such as '1111111'.   Any day with a 0 or -, will be ignored.*
+
+**Set Static IP, rather than DHCP.  This example will set static IP of 192.168.1.60, Gateway 192.168.1.1, DNS 192.168.1.1**
+
+	backlog IPAddress1 192.168.1.60 ; IPAddress2 192.168.1.1  ; IPAddress3 255.255.255.0  ; IPAddress4 192.168.1.1  ; restart 1
+
+*Note: All these configurations could be added in one go! However, the backlog command has a maximum 500 character limit.*
+
