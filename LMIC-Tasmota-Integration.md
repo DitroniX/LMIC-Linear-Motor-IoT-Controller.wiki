@@ -34,7 +34,7 @@ The _Enable_ line, EN1 on the Linear Motor Controller (L6205), is connected to a
 
 The _SFLAG_ line on the  Safety Flag logic is connected to GPIO14.  This is connected to a virtual Inverted Button which is ACTIVE LOW.  So if SFLAG goes HIGH then 'Houston, we have a problem!'  This _SFLAG_  is controlled via the on-board LMIC safety logic circuit.  
 
-Holding the _Enable_ HIGH will enable the controller inputs to control the outputs to the linear motor(s)_.  On an internal safety alert, the L6205 will pull EN1 LOW - but it does not latch!.    This is where _SFLAG_ steps in.
+Holding the _Enable_ HIGH will enable the controller inputs to control the outputs to the linear motor(s)_.  On an internal safety alert, the L6205 will pull EN1 LOW - but it does not latch!.    This is where _SFLAG_ steps in.  In the setup, GPIO15 has now been forced HIGH using the LED Parameter (in place of the SWITCH), as this seems more reliable in pulling up - ensuring Enable is HIGH.
 
 In the Tasmota configuration _SFLAG_ is connected via GPIO14 to an inverted virtual Button, so it it held HIGH by default.  Some Tasmota code logic could be added to detect if this is virtually pressed (taking GPIO14 HIGH), and then safely STOP further control of the LMIC board until the potential issue is investigated.  In my example Arduino code, I simply latch this, disable motor control and display a fault, until investigated.
 
@@ -102,7 +102,7 @@ Simply:
 - Click Main Menu
 
 
-		backlog SetOption0 0; SetOption36 1; template {"NAME":"Tasmota - LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,96,32,33,4768],"FLAG":0,"BASE":18} ; PowerOnState1 0 ; PowerOnState2 0 ; webbutton1 Down ; webbutton2 Up ; pulsetime1 160 ; pulsetime2 160 ; Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}; Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} ; Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; Timer15 {"Enable":1,"Mode":0,"Time":"19:00
+		backlog SetOption0 0; SetOption36 1; template {"NAME":"Tasmota - LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,96,288,33,4768],"FLAG":0,"BASE":18} ; PowerOnState1 0 ; PowerOnState2 0 ; webbutton1 Down ; webbutton2 Up ; pulsetime1 160 ; pulsetime2 160 ; Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}; Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} ; Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; Timer15 {"Enable":1,"Mode":0,"Time":"19:00
 		","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; DeviceName LMIC ; module 0
 
 *LMIC Tasmota Integration WebUI Console - Simple Setup*
@@ -135,7 +135,7 @@ _LMIC Tasmota Integration WebUI Console_
 
 This will setup the GPIO to match the LMIC basic configuration
 
-	backlog template {"NAME":"Tasmota - LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,96,32,33,4768],"FLAG":0,"BASE":18} ; module 0
+	backlog template {"NAME":"Tasmota - LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,96,288,33,4768],"FLAG":0,"BASE":18} ; module 0
 
 **Configure Power On States**
 
