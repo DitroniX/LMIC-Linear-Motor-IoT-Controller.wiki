@@ -10,7 +10,11 @@ If you are only using a single linear motor on each panel, then it is not a real
 
 _LMIC Dual Solar Panels Test Setup Example with Two Linear Motors_
 
-![LMIC Dual Solar Panels Test Setup Example with Two Linear Motors](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
+![LMIC Dual Solar Panels Test Setup Example with Two Linear Motors](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panel-Tasmota-Test-Overview-scaled.jpg)
+
+_LMIC Solar Panel Tasmota Test - Box_
+
+![LMIC Solar Panel Tasmota Test - Box](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panel-Tasmota-Test-Box-scaled.jpg)
 
 ## Introduction
 
