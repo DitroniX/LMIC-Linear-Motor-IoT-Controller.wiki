@@ -31,11 +31,15 @@ Switches
 
 ## Safety Enable
 
-The _Enable_ line EN1 on the Linear Motor Controller (L6205), is also used for self protection and safety such as short circuit, over current, over temperature.  This is controlled via the on-board safety logic circuit.  It is ACTIVE HIGH.
+The _Enable_ line, EN1 on the Linear Motor Controller (L6205), is connected to a virtual Button on GPIO15.  This is used to enable the controller outputs.   It is ACTIVE HIGH.  This is also used for self protection and safety such as short circuit, over current, over temperature. 
 
-Holding the _Enable_ HIGH will enable the inputs to control the device.  On an internal safety alert, the L6205 will pull EN1 LOW - but it does not latch!.  
+The _SFLAG_ line on the  Safety Flag logic is connected to GPIO14.  This is connected to a virtual Inverted Button which is ACTIVE LOW.  So if SFLAG goes HIGH then 'Houston, we have a problem!'  This _SFLAG_  is controlled via the on-board LMIC safety logic circuit.  
 
-The SFLAG to GPIO15 should ideally be monitored (configured in Tasmota as a Button with Internal Pull-Up), and if it goes LOW, then immediately latch in software and shut down the motor control (force Enable, OUT_1x and OUT_2x LOW.
+Holding the _Enable_ HIGH will enable the controller inputs to control the outputs to the linear motor(s)_.  On an internal safety alert, the L6205 will pull EN1 LOW - but it does not latch!.    This is where _SFLAG_ steps in.
+
+In the Tasmota configuration _SFLAG_ is connected via GPIO14 to an inverted virtual Button, so it it held HIGH by default.  Some Tasmota code logic could be added to detect if this is virtually pressed (taking GPIO14 HIGH), and then safely STOP further control of the LMIC board until the potential issue is investigated.  In my example Arduino code, I simply latch this, disable motor control and display a fault, until investigated.
+
+In round numbers, the SFLAG to GPIO15 should ideally be monitored and if it goes HIGH, then immediately latch in software and shut down the motor control (force Enable, OUT_1x and OUT_2x LOW.
 
 ## Bench Test Setup
 
