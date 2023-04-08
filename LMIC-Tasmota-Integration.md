@@ -44,7 +44,6 @@ In round numbers, the SFLAG to GPIO15 should ideally be monitored and if it goes
 
 ## Bench Test Setup
 
-
 _LMIC Bench Test Setup with Mini Linear Motor_
 
 ![LMIC Bench Test Setup with Mini Linear Motor](https://ditronix.net/wp-content/uploads/2023/04/LMIC-ESP8266-SDK-Board-Test-Setup-scaled.jpg)
@@ -52,17 +51,27 @@ _LMIC Bench Test Setup with Mini Linear Motor_
 ## Getting Started
 
 *  The first thing to do is **Flash a standard Tasmota firmware to the LMIC ESP8266**
-	* A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
-    *   [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
+    * A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
+    * [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
+    * The install will take around a minute
+    * Configure your Wi-Fi Si-Fi SSID and Password, which will connect to your network.  If you put in incorrect details, you ideally WILL need to re-flash.
+    * Click Visit Device.
+
+_LMIC-Tasmota-Integration-Web-Install-Firmware_
 
 ![LMIC Tasmota Integration Web Install Firmware](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-Web-Install-Firmware.png)
+
+_LMIC Tasmota Integration WebUI Sonoff Basic_
+
+![LMIC Tasmota Integration WebUI Sonoff Basic](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Sonoff-Basic.png)
+
 
 * You then have two options
 	*  A: **Quick Setup. Restore Backup and Update Settings**
 	    * [link to backup]
         * Tweak settings such as WiFi etc
     *  B: **Manual Setup**
-	    * This in done in the [Tasmota Web Console (WebUI)](https://tasmota.github.io/docs/WebUI/)
+	    * This in done in the Tasmota Web Console
 
 _LMIC Tasmota Integration WebUI Configuration Menu_
 
@@ -92,7 +101,7 @@ _LMIC Tasmota Integration WebUI Console_
 
 ![LMIC Tasmota Integration WebUI Console](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Console.png)
 
-*Note: The console commands below also show the backlog option, which groups commands together.  Simply copy and paste which ever you feel comfortable using.*
+*Note: The console commands below also show the 'backlog' option, which groups commands together, separated by a semicolon.  Simply copy and paste a line at a time, whichever you feel comfortable using.*   
 
 **Disable power state saves**
 
@@ -111,7 +120,7 @@ This ensures that both Linear Motor Control Inputs are LOW on power up.
 	PowerOnState1 0
 	PowerOnState2 0
 	
-	*or*
+*or*
 	
 	backlog PowerOnState1 0 ; PowerOnState2 0
 
@@ -122,7 +131,7 @@ Simply renames the Web Buttons
 	webbutton1 Down
 	webbutton2 Up
 	
-	*or*
+*or*
 	
 	backlog webbutton1 Down ; webbutton2 Up 
 
@@ -139,7 +148,7 @@ _LMIC Tasmota Integration WebUI Template Parameters_
 	pulsetime1 160
 	pulsetime2 160
 
-	*or*
+*or*
 
 	backlog pulsetime1 160 ; pulsetime2 160
 
@@ -164,7 +173,7 @@ Further information, such as sunrise/sunset, can be found [https://tasmota.githu
 	Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0}
 	Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
 
-	*or*
+*or*
 	
 	backlog Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}
 
@@ -174,7 +183,7 @@ Further information, such as sunrise/sunset, can be found [https://tasmota.githu
 	Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} 
 	Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} 
 	
-	*or*
+*or*
 
 	backlog Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} ; Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} 
 
@@ -184,7 +193,7 @@ Further information, such as sunrise/sunset, can be found [https://tasmota.githu
 	Timer15 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":1,"Output":2,"Action":0}
 	Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":2,"Output":3,"Action":0}
 	
-	*or*
+*or*
 	
 	backlog Timer15 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0}
 
