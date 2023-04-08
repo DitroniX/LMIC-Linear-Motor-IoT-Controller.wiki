@@ -111,7 +111,7 @@ This ensures that both Linear Motor Control Inputs are LOW on power up.
 
 The above will setup the below GPIO Configuration
 
-![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Template-Parameters.png)
+![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Main.png)
 
 **Rename Web Buttons**
 
