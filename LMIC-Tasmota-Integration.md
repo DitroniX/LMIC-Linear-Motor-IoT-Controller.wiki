@@ -53,8 +53,10 @@ _LMIC Bench Test Setup with Mini Linear Motor_
 *  The first thing to do is **Flash a standard Tasmota firmware to the LMIC ESP8266**
     * A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
     * [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
+    * Ensure you 'tick' Erase Device
     * The install will take around a minute
-    * Configure your Wi-Fi Si-Fi SSID and Password, which will connect to your network.  If you put in incorrect details, you ideally WILL need to re-flash.
+    * Configure your Wi-Fi Si-Fi SSID and Password, which will connect to your network.  
+	    * *If you put in incorrect details, you ideally WILL need to re-flash.*
     * Click Visit Device.
 
 _LMIC-Tasmota-Integration-Web-Install-Firmware_
@@ -67,33 +69,55 @@ _LMIC Tasmota Integration WebUI Sonoff Basic_
 
 
 * You then have two options
-	*  A: **Quick Setup. Restore Backup and Update Settings**
-	    * [link to backup]
-        * Tweak settings such as WiFi etc
+    *  A: **Quick Setup. Restore Backup and Update Settings**
+	    * Paste a single long script into the Console
     *  B: **Manual Setup**
-	    * This in done in the Tasmota Web Console
+	    * Paste separate commands into the console
+	   
 
-_LMIC Tasmota Integration WebUI Configuration Menu_
+*LMIC Tasmota Integration WebUI Sonoff Basic - Console*
 
-![LMIC Tasmota Integration WebUI Configuration Menu](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Configuration-Menu.png)
+![LMIC Tasmota Integration WebUI Sonoff Basic - Console](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Sonoff-Basic-Console.png)
+
+
+_LMIC Tasmota Integration WebUI Console - Basic_
+
+![LMIC Tasmota Integration WebUI Console - Basic](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Console-Basic.png)
 
 
 ## Quick Setup
 
-A Tasmota configuration has been created and saved, using the WebUI backup.  Using this backup, you can restore it into your newly flashed Tasmota build.   
+A Tasmota configuration has been created and saved as a complete example script.
 
- - To restore the configuration, click:
-	 - Configuration 
-	 - Restore Configuration
-		 -  [link to backup]
- - To setup your WiFi information, click:
-	 - Configuration
-	 - Configure WiFi
-		 - Enter your SSID and Password
+ Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with the Tasmota default WebUI.
+
+Configuration information, and settings, are entered into the Tasmota WebUI Console.  Copy and paste the below highlighted text, as separate individual entries, or as one configuration using the backlog option.
+
+Simply:
+
+- Click Console
+- Copy and Paste the below into the command line  
+- Press ENTER, once you have pasted
+- The board will then automatically restart.
+- Click Main Menu
+
+
+		backlog SetOption0 0; SetOption36 1; template {"NAME":"Tasmota - LMIC","GPIO":[0,3200,7616,3232,640,608,1,1,224,225,96,32,33,4768],"FLAG":0,"BASE":18} ; PowerOnState1 0 ; PowerOnState2 0 ; webbutton1 Down ; webbutton2 Up ; pulsetime1 160 ; pulsetime2 160 ; Timer1 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer2 {"Enable":1,"Mode" :0,"Time":"13:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":1}; Timer3 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":1} ; Timer4 {"Enable":1,"Mode" :0,"Time":"18:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; Timer15 {"Enable":1,"Mode":0,"Time":"19:00
+		","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":1,"Action":0} ; Timer16 {"Enable":1,"Mode":0,"Time":"19:00","Window":0,"Days":"SMTWTFS","Repeat":0,"Output":2,"Action":0} ; DeviceName LMIC ; module 0
+
+*LMIC Tasmota Integration WebUI Console - Simple Setup*
+
+![LMIC Tasmota Integration WebUI Console - Simple Setup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Console-Simple-Setup.png)
+
+
+_LMIC Tasmota Integration WebUI Main_
+
+![LMIC Tasmota Integration WebUI Main](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Main.png)
+
 
 ## Manual Configuration Setup
 
-Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with the Tasmota WebUI.
+Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with the Tasmota default WebUI.
 
 Configuration information, and settings, are entered into the Tasmota WebUI Console.  Copy and paste the below highlighted text, as separate individual entries, or as one configuration using the backlog option.
 
