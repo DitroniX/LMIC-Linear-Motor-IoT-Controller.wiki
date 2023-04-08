@@ -2,23 +2,38 @@ Integrating **LMIC** into [Tasmota](https://tasmota.github.io/docs/), without an
 
 This is a basic working configuration.  I have not fully integrated a Light Meter, User Button, or monitored the error flag (which is my next 5 minute task!)...  
 
-As I use two linear motors on some of my horizontal panels (one at each end), for safety, I also plan to include a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level'.  Then if a motor ceases/jams, for example, the panels will effectively start to tilt/twist slightly and the motors will immediately STOP! (saving my panels) - well that's the theory - just need to do the code and I only have 36 hour days..   If you are only using a single linear motor on each panel, then it is straight forward.
+*Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
 
-_LMIC Solar Panels Test Setup_
+Future: As I use two linear motors on some of my horizontal panels (one at each end), for safety, I also plan to include something like a MPU-6050 Gyroscope/Accelerometer, to give me a 'Digital Spirit Level'.  Then if a motor ceases/jams, for example, the panels will effectively start to tilt/twist slightly and the motors will immediately STOP! (saving my panels) - well that's the theory - just need to do the code and I only have 36 hour days..   If you are only using a single linear motor on each panel, then it is not a real problem anyway.
+
+_LMIC Solar Panels Test Setup Example_
 ![LMIC Solar Panels Test Setup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
 
-*Note: You do NOT need to have any Home Automation or Cloud setup to use the below Tasmota example.  It is completely standalone, although you can equally integrate into a Home Automation system, if you so wish,*
+
 
 ## Introduction
 
 Let's assume you are using LMIC to control your Solar Panels.  The below configuration will automatically:
 * Configure the GPIOs
 * Configure the WebUI Switches for Up and Down.  Controlling the Linear Motor Outputs.
+* Configure the Linear Motor Controller L6205 Enable Line, EN1.
 * Configure the WebUI Switches for a predetermined period (~60s).  
-* Set Automatic Timers to turn on the Linear Motor(s) at 1300 and off at 1800.  
+* Set Automatic Timers to turn ON the Linear Motor(s) at 1300 and OFF at 1800.  
+* Allow LMIC board to be self contained and unconnected to a broker/server, if required.
 
+Switches
 
-		Switch 1 = Down (Lower) | Switch 2 = Up (Raise) | Switch 3 = Inverted Enable (Disable is on - Leave as is).
+* Switch 1 = Down (Lower)
+* Switch 2 = Up (Raise)
+* Switch 3 = Disable (This switch is inverted, so Disable is OFF by default - Leave as is so that the motor Enable EN1 line is High by default)
+
+## Safety Enable
+
+The _Enable _line EN1 on the Linear Motor Controller (L6205), is also used for self protection and safety such as short circuit, over current, over temperature.  This is controlled via the on-board safety logic circuit.
+
+Holding the _Enable_ HIGH will enable the inputs to control the device.  On an internal safety alert, the L6205 will be pull EN1 LOW - but it does not latch!.  
+
+The SFLAG to GPIO15 should ideally be monitored and if it goes HIGH, then immediately latch in software and shut down the motor control (force Enable, OUT_1x and OUT_2x LOW.
 
 ## Bench Test Setup
 
