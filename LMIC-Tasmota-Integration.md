@@ -26,7 +26,7 @@ Switches
 
 * Switch 1 = Down (Lower)
 * Switch 2 = Up (Raise)
-* Switch 3 = Disable (This switch is inverted, so Disable is OFF by default - Leave as is so that the motor Enable EN1 line is High by default)
+
 
 ## Safety Enable
 
@@ -246,4 +246,19 @@ Most important is to BACKUP your configuration.  This can be achieved via the Co
 _LMIC Tasmota Integration WebUI Configuration Menu - Backup_
 
 ![LMIC Tasmota Integration WebUI Configuration Menu - Backup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Configuration-Menu-Backup.png)
+
+
+## Testing the Board
+
+Once you have completed the above quick, or manual, configuration, you should see the below WebUI.
+
+Simply click the Up or Down buttons and if you have a linear motor connected to the LMIC (remember to power the board!), the motor should actuate.
+
+_Note: Nothing will happen if you have both buttons turned on!_
+
+Remember also, the configuration examples will make the button automatically turn OFF in around 60 seconds.
+
+![enter image description here](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Main.png)
+
+You can now adjust configuration as needed, integrate with your Home Automation, if you have one, or experiment further.
 
