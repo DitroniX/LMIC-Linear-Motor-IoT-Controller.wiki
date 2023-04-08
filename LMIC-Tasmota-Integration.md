@@ -8,10 +8,9 @@ Future: As I use two linear motors on some of my horizontal panels (one at each 
 
 If you are only using a single linear motor on each panel, then it is not a real problem anyway.
 
-_LMIC Solar Panels Test Setup Example_
-![LMIC Solar Panels Test Setup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
+_LMIC Dual Solar Panels Test Setup Example with Two Linear Motors_
 
-
+![LMIC Dual Solar Panels Test Setup Example with Two Linear Motors](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Solar-Panels-Test-Setup-.png)
 
 ## Introduction
 
@@ -47,6 +46,7 @@ In round numbers, the SFLAG to GPIO15 should ideally be monitored and if it goes
 
 
 _LMIC Bench Test Setup with Mini Linear Motor_
+
 ![LMIC Bench Test Setup with Mini Linear Motor](https://ditronix.net/wp-content/uploads/2023/04/LMIC-ESP8266-SDK-Board-Test-Setup-scaled.jpg)
 
 ## Getting Started
@@ -55,7 +55,7 @@ _LMIC Bench Test Setup with Mini Linear Motor_
 	* A quick and reliable way to do this is using the Tasmota Web Installer which will connect to the LMIC board via USB
     *   [https://tasmota.github.io/install/](https://tasmota.github.io/install/)
 
-![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Web-Install-Firmware.png)
+![LMIC Tasmota Integration Web Install Firmware](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-Web-Install-Firmware.png)
 
 * You then have two options
 	*  A: **Quick Setup. Restore Backup and Update Settings**
@@ -64,7 +64,10 @@ _LMIC Bench Test Setup with Mini Linear Motor_
     *  B: **Manual Setup**
 	    * This in done in the [Tasmota Web Console (WebUI)](https://tasmota.github.io/docs/WebUI/)
 
-![enter image description here](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Configuration-Menu.png)
+_LMIC Tasmota Integration WebUI Configuration Menu_
+
+![LMIC Tasmota Integration WebUI Configuration Menu](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Configuration-Menu.png)
+
 
 ## Quick Setup
 
@@ -85,7 +88,9 @@ Once Tasmota is flashed to the LMIC ESP8266 board, you should be presented with 
 
 Configuration information, and settings, are entered into the Tasmota WebUI Console.  Copy and paste the below highlighted text, as separate individual entries, or as one configuration using the backlog option.
 
-![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Console.png)
+_LMIC Tasmota Integration WebUI Console_
+
+![LMIC Tasmota Integration WebUI Console](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Console.png)
 
 *Note: The console commands below also show the backlog option, which groups commands together.  Simply copy and paste which ever you feel comfortable using.*
 
@@ -123,7 +128,9 @@ Simply renames the Web Buttons
 
 The above will setup the below GPIO Configuration
 
-![enter image description here](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Template-Parameters.png)
+_LMIC Tasmota Integration WebUI Template Parameters_
+
+![LMIC Tasmota Integration WebUI Template Parameters](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Template-Parameters.png)
 	
 **Set Web Button Countdown Timer.  This will automatically turn off the motor after 0.x seconds.**  
 
@@ -139,8 +146,10 @@ The above will setup the below GPIO Configuration
 
 The above will setup the below Buttons
 
-![enter image description here](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Main.png)
-	
+_LMIC Tasmota Integration WebUI Main_
+
+![LMIC Tasmota Integration WebUI Main](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Main.png)
+
 
 ## Timers
 
@@ -183,7 +192,9 @@ Further information, such as sunrise/sunset, can be found [https://tasmota.githu
 
 The above will setup the below Timers
 
-![](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Timer-Parameters.png)
+_LMIC Tasmota Integration WebUI Timer Parameters_
+
+![LMIC Tasmota Integration WebUI Timer Parameters](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Timer-Parameters.png)
 
 ## Static IP Address
 
@@ -199,5 +210,7 @@ Should you wish to fix the IP address, rather than use DHCP, you can do this usi
 
 Most important is to BACKUP your configuration.  This can be achieved via the Configuration menu Backup.
 
-![enter image description here](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-WebUI-Configuration-Menu-Backup.png)
+_LMIC Tasmota Integration WebUI Configuration Menu - Backup_
+
+![LMIC Tasmota Integration WebUI Configuration Menu - Backup](https://ditronix.net/wp-content/uploads/2023/04/LMIC-Tasmota-Integration-WebUI-Configuration-Menu-Backup.png)
 
