@@ -1,13 +1,39 @@
-**Other Details**
 
-Further information on this product may be found in our [downloads](https://ditronix.net/downloads/) and Website [Wiki](https://ditronix.net/wiki/) pages (which are being migrated to GitHub). 
+## **Further Information**
 
-Other technical information and code examples are shared in these expanding [GitHub](https://github.com/DitroniX) Pages. 
+Additional information, and other technical details on this project, maybe found in the related repository pages.
 
-Project information may also be found on [Hackster.io](https://www.hackster.io/ditronix)
+**Repository Folders**
 
-We value our customers and users of our designs, should you have any other questions, or feedback to share to others, please feel free to:
+ - **Code** *(Code examples for Arduino  IDE and PlatformIO)*
+ -  **Datasheets and Information** *(Component Datasheets, Schematics, Board Layouts, Photos, Technical Documentation)*
+ - **Certification** *(Related Repository Project or Part, Certification Information)*
 
-* https://github.com/DitroniX/LMIC-Linear-Motor-IoT-Controller/discussions 
+**Repository Tabs**
+
+ - **Wiki** *(Related Repository Wiki pages and Technical User Information)*
+ - **Discussions** *(Related Repository User Discussion Forum)*
+ - **Issues** *(Related Repository Technical Issues and Fixes)*
+
+***
+
+We value our Customers, Users of our designs and STEM Communities, all over the World . Should you have any other questions, or feedback to share to others, please feel free to:
+
+* Visit the related [Project](https://github.com/DitroniX?tab=repositories) *plus the related* **Discussions** and **Wiki** Pages.  See tab in each separate repository.
+* **Project Community Information** can be found at https://www.hackster.io/DitroniX
 * [DitroniX.net Website - Contact Us](https://ditronix.net/contact/)
+* **Twitter**: [https://twitter.com/DitroniX](https://twitter.com/DitroniX)
 * [Supporting the STEM Projects - BuyMeACoffee](https://www.buymeacoffee.com/DitroniX)
+*  **LinkedIN**: [https://www.linkedin.com/in/g8puo/](https://www.linkedin.com/in/g8puo/)
+
+***Dave Williams, Eastbourne, UK.***
+
+Electronics Engineer | Software Developer | R&D Support | RF Engineering | Product Certification and Testing | STEM Ambassador
+
+## STEM
+
+**Supporting [STEM Learning](https://www.stem.org.uk/)**
+
+Life is one long exciting learning curve, help others by setting the seed to knowledge.
+
+![DitroniX Supporting STEM](https://hackster.imgix.net/uploads/attachments/1606838/stem_ambassador_-_100_volunteer_badge_edxfxlrfbc1_bjdqharfoe1_xbqi2KUcri.png?auto=compress%2Cformat&w=540&fit=max)
